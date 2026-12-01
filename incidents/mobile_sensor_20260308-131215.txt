@@ -1,0 +1,2 @@
+Sensor accident detected
+Acceleration:30

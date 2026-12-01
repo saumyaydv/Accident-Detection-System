@@ -1,0 +1,141 @@
+[
+    {
+        "time": "2026-03-11 16:03:19",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 34.0522,
+        "longitude": -118.2437
+    },
+    {
+        "time": "2026-03-11 16:04:23",
+        "source": "mobile_sensor",
+        "acceleration": "9.85",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-11 16:12:08",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 34.0522,
+        "longitude": -118.2437
+    },
+    {
+        "time": "2026-03-11 16:13:06",
+        "source": "mobile_sensor",
+        "acceleration": "9.76",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-11 16:55:49",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 22.9734,
+        "longitude": 78.6569
+    },
+    {
+        "time": "2026-03-11 16:56:42",
+        "source": "mobile_sensor",
+        "acceleration": "9.76",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-11 17:16:26",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 22.9734,
+        "longitude": 78.6569
+    },
+    {
+        "time": "2026-03-11 17:59:49",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 34.0522,
+        "longitude": -118.2437
+    },
+    {
+        "time": "2026-03-11 18:00:39",
+        "source": "mobile_sensor",
+        "acceleration": "9.79",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-12 09:13:52",
+        "source": "mobile_sensor",
+        "acceleration": "9.73",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-12 09:23:36",
+        "source": "mobile_sensor",
+        "acceleration": "9.86",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-23 21:30:58",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 22.9734,
+        "longitude": 78.6569
+    },
+    {
+        "time": "2026-03-23 21:31:43",
+        "source": "mobile_sensor",
+        "acceleration": "9.73",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-24 16:22:05",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 22.9734,
+        "longitude": 78.6569
+    },
+    {
+        "time": "2026-03-24 16:22:41",
+        "source": "mobile_sensor",
+        "acceleration": "9.74",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-24 17:16:03",
+        "source": "mobile_sensor",
+        "acceleration": "27.96",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-24 17:17:10",
+        "source": "mobile_sensor",
+        "acceleration": "25.37",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-24 17:17:37",
+        "source": "video_detection",
+        "acceleration": "N/A",
+        "latitude": 22.9734,
+        "longitude": 78.6569
+    },
+    {
+        "time": "2026-03-24 17:21:12",
+        "source": "mobile_sensor",
+        "acceleration": "26.43",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "time": "2026-03-24 17:56:27",
+        "source": "video",
+        "latitude": 22.9734,
+        "longitude": 78.6569
+    }
+]

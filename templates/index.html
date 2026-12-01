@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accident Detection System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #1a1a2e;
+  color: white;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  text-shadow: 0 0 10px rgba(233, 69, 96, 0.6);
+}
+
+.container {
+  background: #16213e;
+  padding: 25px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 25px;
+}
+
+.option-form {
+  margin-bottom: 20px;
+}
+
+input[type='text'],
+input[type='file'] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #0f3460;
+  background: #1a1a2e;
+  color: white;
+}
+
+button {
+  background: #0f3460;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #536dfe;
+}
+
+.stop-button {
+  background: #e94560;
+}
+
+#video-container {
+  width: 100%;
+  max-width: 800px;
+  background: #16213e;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#video-stream {
+  width: 100%;
+  background: black;
+  min-height: 450px;
+}
+
+.sensor-box {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Accident Detection System</h1>
+
+<div class="container">
+
+
+  <!-- ✅ CCTV -->
+  <div class="option-form">
+    <label>2. CCTV Stream</label>
+    <input type="text" id="cctv_url" placeholder="rtsp:// or http://"/>
+    <button onclick="startCCTV()">Start CCTV Feed</button>
+  </div>
+
+  <!-- ✅ Upload -->
+  <form action="/start_stream" method="post" enctype="multipart/form-data" class="option-form">
+    <input type="hidden" name="source_type" value="upload" />
+    <label>3. Upload Video</label>
+    <input type="file" name="video_file" accept="video/*" />
+    <button type="submit">Upload and Process</button>
+  </form>
+
+  <!-- ✅ Mobile Sensor -->
+  <div class="sensor-box">
+    <h3>4. Mobile Sensor Detection</h3>
+
+    <button onclick="enableSensorDetection()">
+      Enable Crash Detection
+    </button>
+
+    <p id="sensorStatus">Sensor: OFF</p>
+  </div>
+
+</div>
+
+<!-- ✅ VIDEO FEED -->
+<div id="video-container">
+    <!-- ✅ Webcam -->
+  <div class="option-form">
+    <label>Live Monitoring (Webcam)</label>
+    <button onclick="startFeed('0')">Start Live Feed</button>
+  </div>
+  <div style="display:flex; justify-content:space-between;">
+    <h3>Live Monitoring (AI Detection)</h3>
+    <button onclick="stopFeed()" class="stop-button">Stop</button>
+  </div>
+
+  <img id="video-stream" />
+</div>
+
+<script>
+
+// ================= VIDEO CONTROL =================
+
+function startFeed(source){
+  document.getElementById("video-stream").src =
+    "/video_feed?source=" + source;
+}
+
+function startCCTV(){
+  const url = document.getElementById("cctv_url").value;
+
+  if(!url){
+    alert("Enter CCTV URL");
+    return;
+  }
+
+  startFeed(url);
+}
+
+function stopFeed(){
+  document.getElementById("video-stream").src = "";
+}
+
+
+// ================= SENSOR DETECTION =================
+
+const THRESHOLD = 25;
+let lastAlert = 0;
+
+function enableSensorDetection(){
+
+  if(typeof DeviceMotionEvent.requestPermission === "function"){
+
+    DeviceMotionEvent.requestPermission().then(permission => {
+
+      if(permission === "granted"){
+
+        window.addEventListener("devicemotion", detectCrash);
+
+        document.getElementById("sensorStatus").innerText =
+          "Sensor: ACTIVE";
+
+      } else {
+
+        alert("Permission denied");
+
+      }
+
+    });
+
+  } else {
+
+    window.addEventListener("devicemotion", detectCrash);
+
+    document.getElementById("sensorStatus").innerText =
+      "Sensor: ACTIVE";
+  }
+
+}
+
+
+function detectCrash(event){
+
+  const acc = event.accelerationIncludingGravity;
+
+  if(!acc) return;
+
+  let magnitude = Math.sqrt(
+    acc.x*acc.x +
+    acc.y*acc.y +
+    acc.z*acc.z
+  );
+
+  console.log("Acceleration:", magnitude);
+
+  let now = Date.now();
+
+  if(magnitude > THRESHOLD && now - lastAlert > 15000){
+
+    lastAlert = now;
+
+    sendAlert(magnitude.toFixed(2));
+
+  }
+
+}
+
+
+function sendAlert(acc){
+
+  if(!navigator.geolocation){
+
+    sendToServer(acc,null,null);
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+
+    pos=>{
+      sendToServer(acc,
+        pos.coords.latitude,
+        pos.coords.longitude
+      );
+    },
+
+    ()=>{
+      sendToServer(acc,null,null);
+    },
+
+    {enableHighAccuracy:true}
+
+  );
+
+}
+
+
+function sendToServer(acc,lat,lon){
+
+  fetch("/sensor_alert",{
+
+    method:"POST",
+
+    headers:{
+      "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+      acceleration:acc,
+      latitude:lat,
+      longitude:lon
+    })
+
+  });
+
+  alert("🚨 Accident alert sent");
+
+}
+
+</script>
+
+</body>
+</html>
